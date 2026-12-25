@@ -1,29 +1,34 @@
 #ifndef STUDENT_H
 #define STUDENT_H
 
-struct Address {
-    char city[50];
-    char street[100];
-    char country[50];
-};
+#define TEXT_SIZE 64
+#define FIELD_COUNT 8
 
-enum Gender {
-    MALE,
-    FEMALE
-};
+typedef enum { ENGINEERING, IT, ECONOMICS, LAW, OTHER, FACULTY_COUNT } Faculty;
 
-struct Student {
+typedef enum { F_ID = 1, F_NAME, F_SURNAME, F_CITY, F_FACULTY, F_COURSE, F_AGE, F_GPA } Field;
+
+typedef struct {
+    char first[TEXT_SIZE];
+    char last[TEXT_SIZE];
+} Name;
+
+typedef struct {
     int id;
-    char firstname[50];
-    char lastname[50];
+    Name name;
+    char city[TEXT_SIZE];
+    Faculty faculty;
+    int course;
     int age;
-    float gpa;
-    char email[100];
-    char phone[20];
-    char major[50];
-    int year;
-    enum Gender gender;
-    struct Address address;
-};
+    double gpa;
+} Student;
+
+int parseInt(const char *text, int min, int max, int *result);
+int setField(Student *student, Field field, const char *value);
+int matchField(const Student *student, Field field, const char *value);
+int compareStudents(const Student *a, const Student *b, Field field);
+void printStudent(const Student *student);
+void printFields(void);
+void printFaculties(void);
 
 #endif
