@@ -1,20 +1,22 @@
 #include <stdio.h>
+#include "menu.h"
 
-int main() {
+int main(int argc, char *argv[])
+{
+    Group group = {NULL, 0, 0};
+    int result = 0;
 
+    if (!loadGroup(&group, DATA_FILE)) {
+        printf("Error: could not read %s.\n", DATA_FILE);
+        freeGroup(&group);
+        return 1;
+    }
 
-    printf("   STUDENT MANAGEMENT SYSTEM\n");
+    if (argc > 1)
+        result = runCommand(&group, argc, argv);
+    else
+        runMenu(&group);
 
-
-    printf("1. Add Student\n");
-    printf("2. Display All Students\n");
-    printf("3. Search Student\n");
-    printf("4. Filter Students\n");
-    printf("5. Edit Student\n");
-    printf("6. Delete Student\n");
-    printf("7. Sort Students\n");
-    printf("8. Count Students\n");
-    printf("9. Exit\n");
-
-    return 0;
+    freeGroup(&group);
+    return result;
 }
